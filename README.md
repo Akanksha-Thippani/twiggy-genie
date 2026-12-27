@@ -70,7 +70,17 @@ npm run eval -- --limit 25
 It creates a fresh user per intent, runs the agent, plays a scripted "yes" after the preview, then judges **from the database**
 (violations = allergen, diet, budget, ETA). Output: `evals/results.md` and `evals/results.json`.
 
-_Paste your real numbers here after running it: task success, constraint violations, average tool calls, latency, cost._
+### Results
+- Model: qwen/qwen3.8-27b (Groq free tier). The live app uses openai/gpt-oss-20b.
+- Intents run: 25, from evals/intents.json
+- Task success: 11/25 (44%)
+- Constraint violations: 0
+- Average tool calls: 2.6
+- Latency: mean 58.0s, median 48.5s, p90 117.4s
+- Estimated cost: $0.0033 per intent (assumed token prices)
+- Known issues: at least one failure exceeded the input token limit. Most failures ended with no order placed.
+- Next step: trim chat history and tool results, and study the failed cases.
+- An earlier run on openai/gpt-oss-120b scored 4/25 after hitting the daily request limit.
 
 ## Tests
 
