@@ -5,11 +5,12 @@
 body {
   min-height: 100vh;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #1f2937;
-  background:
-    radial-gradient(900px 500px at 100% -10%, #ffe2c7 0%, transparent 60%),
-    radial-gradient(700px 400px at -10% 110%, #ffd9b5 0%, transparent 55%),
-    #fff7ef;
+  color: #1c1917;
+  background-color: #fff7ed;
+  background-image: linear-gradient(rgba(255, 247, 237, 0.86), rgba(255, 247, 237, 0.86)),
+    url("/food-bg.jpg");
+  background-size: cover;
+  background-position: center;
   background-attachment: fixed;
 }
 

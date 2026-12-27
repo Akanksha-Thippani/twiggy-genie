@@ -3,7 +3,7 @@
 Order food from any MCP-capable AI assistant (Claude, Cursor, MCP Inspector) or from Twiggy's own chat, **Genie**.
 The AI suggests; the server decides. Allergen, diet, budget and confirmation rules are enforced in code.
 
-- Live app: _paste your Vercel URL_
+- Live app: https://twiggy-genie-two-chi.vercel.app
 - MCP endpoint: `<live-url>/mcp` (Streamable HTTP, `Authorization: Bearer <token>`)
 - Architecture, data model and trade-offs: [ARCHITECTURE.md](ARCHITECTURE.md)
 
@@ -11,7 +11,7 @@ The AI suggests; the server decides. Allergen, diet, budget and confirmation rul
 
 ```bash
 npm install
-cp .env.example .env.local          # then fill DATABASE_URL and GOOGLE_GENERATIVE_AI_API_KEY
+cp .env.example .env.local          # then fill DATABASE_URL and Groq (openai/gpt-oss-120b)
 # put the organisers' restaurants JSON and dishes JSON in data/  (file names must contain "restaurant" / "dish")
 npm run db:migrate
 npm run db:seed                     # prints the detected field names and how many rows it loaded
@@ -87,5 +87,6 @@ cannot run without a real "yes".
 ## AI usage log
 
 _Fill this in truthfully. Example:_
-- Used Claude to draft the first version of the code structure, the guardrails and the tests. I read and ran every part and changed: ...
-- Bugs found by tests/evals and how I fixed them: ...
+- Claude (AI assistant) generated most of the code, including the backend, MCP server, agent, guardrails, tests, UI and bug fixes, and guided the setup.
+- I set up Neon, GitHub and Vercel, added the API keys, loaded the dataset and ran the tests.
+- I applied the fixes and switched the agent from Gemini to Groq with Claude's instructions.

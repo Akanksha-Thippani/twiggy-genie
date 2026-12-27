@@ -89,8 +89,8 @@ export default function Home() {
   async function logout() { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }
   if (!user) return <main className="grid min-h-screen place-items-center text-gray-500">Loading…</main>;
 
-  const card = "rounded-2xl bg-white/90 p-4 shadow-md ring-1 ring-orange-100 backdrop-blur";
-  const chip = "rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-gray-700 ring-1 ring-orange-100";
+  const card = "rounded-2xl bg-white p-4 shadow-md ring-1 ring-stone-200 backdrop-blur";
+  const chip = "rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-gray-700 ring-1 ring-stone-200";
 
   return (
     <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-3 p-3 lg:h-screen">
@@ -107,17 +107,17 @@ export default function Home() {
       </header>
 
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[1fr_340px]">
-        <section className="flex min-h-[70vh] min-w-0 flex-col overflow-hidden rounded-3xl bg-white/90 shadow-xl ring-1 ring-orange-100 lg:min-h-0">
+        <section className="flex min-h-[70vh] min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-stone-200 lg:min-h-0">
           <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
             {!msgs.length && (
               <div className="pop mx-auto mt-6 max-w-lg space-y-4 text-center">
-                <div className="text-5xl">🍜</div>
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-900 text-lg font-bold text-white" aria-hidden="true">T</div>
                 <h2 className="text-2xl font-bold">Hi {user.name || "there"}, what are you craving?</h2>
                 <p className="text-sm text-gray-600">Tell me in your own words. I&apos;ll respect your diet and allergens, and I&apos;ll always show you the order before placing it.</p>
                 <div className="flex flex-col gap-2">
                   {SUGGESTIONS.map((s) => (
-                    <button key={s.text} onClick={() => send(s.text)} className="rounded-xl border border-orange-100 bg-orange-50/60 px-4 py-3 text-left text-sm transition hover:border-orange-300 hover:bg-orange-50">
-                      <span className="mr-2">{s.icon}</span>{s.text}
+                    <button key={s.text} onClick={() => send(s.text)} className="rounded-xl border border-stone-200 bg-white px-4 py-3 text-left text-sm transition hover:border-stone-900">
+                      {s.text}
                     </button>
                   ))}
                 </div>
@@ -147,9 +147,9 @@ export default function Home() {
                   {m.role === "user" ? (
                     <div className="ml-auto w-fit rounded-2xl rounded-br-md bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2.5 text-white shadow">{m.text}</div>
                   ) : m.text ? (
-                    <div className="rounded-2xl rounded-bl-md bg-orange-50 px-4 py-2.5 text-gray-800 ring-1 ring-orange-100"><Md text={m.text} /></div>
+                    <div className="rounded-2xl rounded-bl-md bg-orange-50 px-4 py-2.5 text-gray-800 ring-1 ring-stone-200"><Md text={m.text} /></div>
                   ) : busy && i === msgs.length - 1 ? (
-                    <div className="w-fit rounded-2xl rounded-bl-md bg-orange-50 px-4 py-3 ring-1 ring-orange-100"><span className="dot" /><span className="dot" /><span className="dot" /></div>
+                    <div className="w-fit rounded-2xl rounded-bl-md bg-orange-50 px-4 py-3 ring-1 ring-stone-200"><span className="dot" /><span className="dot" /><span className="dot" /></div>
                   ) : null}
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function Home() {
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-orange-100 bg-white p-3">
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="e.g. something spicy under ₹300, no peanuts"
-              className="min-w-0 flex-1 rounded-xl border border-orange-200 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100" />
+              className="min-w-0 flex-1 rounded-xl border border-orange-200 px-4 py-3 outline-none focus:border-orange-500 focus:ring-4 focus:ring-stone-200" />
             <button disabled={busy || !input.trim()} className="rounded-xl bg-gradient-to-r from-orange-500 to-red-500 px-5 font-semibold text-white shadow shadow-orange-200 transition hover:brightness-105 disabled:opacity-50">Send</button>
           </form>
         </section>
@@ -198,7 +198,7 @@ export default function Home() {
               {orders.map((o) => {
                 const idx = STEPS.indexOf(o.status);
                 return (
-                  <div key={o.order_id} className="rounded-xl bg-orange-50/60 p-3 text-sm ring-1 ring-orange-100">
+                  <div key={o.order_id} className="rounded-xl bg-orange-50/60 p-3 text-sm ring-1 ring-stone-200">
                     <div className="flex items-center justify-between"><b>{o.order_id}</b><span className="font-medium">₹{o.total}</span></div>
                     <div className="mt-0.5 flex items-center justify-between text-xs text-gray-500">
                       <span className="truncate">{o.restaurant_name}</span>
