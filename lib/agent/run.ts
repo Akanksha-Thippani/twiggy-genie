@@ -1,4 +1,4 @@
-import { google } from "@ai-sdk/google";
+import { groq } from "@ai-sdk/groq";
 import { isStepCount, streamText, tool, type LanguageModel, type ModelMessage, type ToolSet } from "ai";
 import type * as z from "zod";
 import type { User } from "../auth";
@@ -13,8 +13,7 @@ export type AgentEvent =
   | { t: "error"; message: string }
   | { t: "done"; messages: ModelMessage[]; usage: { inputTokens: number; outputTokens: number }; steps: number };
 
-export const MODEL = () => process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
-
+export const MODEL = () => process.env.GROQ_MODEL ?? "openai/gpt-oss-120b";
 /** Turns our tool registry into AI SDK tools. place_order gets an extra code gate (rule M4 + M5). */
 function buildTools(user: User, userText: string, onCall: () => void) {
   const out: ToolSet = {};
@@ -40,7 +39,7 @@ function buildTools(user: User, userText: string, onCall: () => void) {
 export async function* agentEvents(user: User, history: ModelMessage[], message: string, model?: LanguageModel): AsyncGenerator<AgentEvent> {
   let toolCalls = 0;
   const result = streamText({
-    model: model ?? google(MODEL()),
+    model: model ?? groq(MODEL()),
     instructions: systemPrompt(user),
     messages: [...history, { role: "user", content: message }],
     tools: buildTools(user, message, () => { toolCalls++; }),

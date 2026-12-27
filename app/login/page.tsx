@@ -21,7 +21,7 @@ export default function Login() {
       <section className="pop space-y-5">
         <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-sm font-medium text-orange-700 shadow-sm ring-1 ring-orange-100">🛵 Food delivery, by conversation</div>
         <h1 className="text-5xl font-extrabold tracking-tight text-gray-900">Twiggy <span className="text-orange-600">Genie</span></h1>
-        <p className="max-w-md text-lg text-gray-600">Looking for love? <em>“ How about a love-at-first-bite?”</em> Standards high, allergens low. That's how we date food.</p>
+        <p className="max-w-md text-lg text-gray-600">Looking for love? <em>“ How about a love-at-first-bite?”</em> Standards high, allergens low. Thats is how we date food.</p>
       </section>
       <section className="pop rounded-3xl bg-white/90 p-7 shadow-xl ring-1 ring-orange-100 backdrop-blur">
         <h2 className="text-2xl font-bold">{mode === "login" ? "Welcome back" : "Create your account"}</h2>
