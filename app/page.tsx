@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Md from "@/components/Md";
-import DishImage from "@/components/DishImage";
 
 type Tool = { id: string; name: string; input: unknown; output?: unknown };
 type Msg = { role: "user" | "assistant"; text: string; tools: Tool[] };
@@ -173,8 +172,7 @@ export default function Home() {
                 <ul className="divide-y divide-orange-50">
                   {cart.items.map((i) => (
                     <li key={i.dish_id} className="flex items-center gap-2 py-2 text-sm">
-                      <DishImage name={i.name} />
-<span className="min-w-0 flex-1 truncate" title={i.name}>{i.name}</span>
+                      <span className="min-w-0 flex-1 truncate" title={i.name}>{i.name}</span>
                       <span className="flex items-center gap-1.5">
                         <button onClick={() => setQty(i.dish_id, i.qty - 1)} className="h-6 w-6 rounded-full bg-orange-100 font-bold text-orange-700 hover:bg-orange-200">−</button>
                         <span className="w-4 text-center">{i.qty}</span>
